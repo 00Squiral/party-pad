@@ -1,0 +1,41 @@
+name: Unzip upload
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extract zip files and commit
+        run: |
+          shopt -s nullglob dotglob
+          zips=(*.zip)
+          if [ ${#zips[@]} -eq 0 ]; then
+            echo "No .zip file found in the top level of the repo."
+            exit 1
+          fi
+          for zip in "${zips[@]}"; do
+            tmp=$(mktemp -d)
+            unzip -q "./$zip" -d "$tmp"
+            rm -rf "$tmp/__MACOSX"
+            items=("$tmp"/*)
+            src="$tmp"
+            # If everything sits inside one folder (like party-pad/), use its contents
+            if [ ${#items[@]} -eq 1 ] && [ -d "${items[0]}" ] && [ "$(basename "${items[0]}")" != "public" ]; then
+              src="${items[0]}"
+            fi
+            rm -rf "$src/.git" "$src/.github"
+            cp -a "$src"/. ./
+            rm "./$zip"
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Extract uploaded zip"
+          git push
