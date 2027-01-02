@@ -1,0 +1,150 @@
+[
+  {
+    "id": "tag",
+    "title": "Tag",
+    "iconUrl": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9'><path d='M3.3 1.6L4.5 0.2L5.7 1.6Z' fill='white'/><rect x='2' y='3' width='5' height='5' rx='1.2' fill='crimson'/><circle cx='3.6' cy='5.1' r='0.45' fill='black'/><circle cx='5.4' cy='5.1' r='0.45' fill='black'/></svg>",
+    "iframeUrl": "/games/tag/",
+    "screenMode": "single",
+    "controllerLayout": "tag",
+    "keys": [
+      {
+        "up": "KeyW",
+        "left": "KeyA",
+        "right": "KeyD"
+      },
+      {
+        "up": "ArrowUp",
+        "left": "ArrowLeft",
+        "right": "ArrowRight"
+      },
+      {
+        "up": "KeyI",
+        "left": "KeyJ",
+        "right": "KeyL"
+      },
+      {
+        "up": "KeyT",
+        "left": "KeyF",
+        "right": "KeyH"
+      }
+    ]
+  },
+  {
+    "id": "karts",
+    "title": "Kart Smash",
+    "iconUrl": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9'><rect x='1' y='3' width='7' height='3' rx='1' fill='orange'/><circle cx='2.5' cy='6.5' r='1.2' fill='black'/><circle cx='6.5' cy='6.5' r='1.2' fill='black'/></svg>",
+    "iframeUrl": "/games/karts/",
+    "screenMode": "single",
+    "controllerLayout": "racing",
+    "keys": [
+      {
+        "left": "KeyA",
+        "right": "KeyD",
+        "up": "KeyW",
+        "down": "KeyS",
+        "a": "Space"
+      },
+      {
+        "left": "ArrowLeft",
+        "right": "ArrowRight",
+        "up": "ArrowUp",
+        "down": "ArrowDown",
+        "a": "Enter"
+      },
+      {
+        "left": "KeyJ",
+        "right": "KeyL",
+        "up": "KeyI",
+        "down": "KeyK",
+        "a": "KeyO"
+      },
+      {
+        "left": "KeyF",
+        "right": "KeyH",
+        "up": "KeyT",
+        "down": "KeyG",
+        "a": "KeyY"
+      }
+    ]
+  },
+  {
+    "id": "slowroads",
+    "title": "Slow Roads",
+    "iconUrl": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9'><rect width='9' height='9' fill='%23355c3a'/><path d='M3.3 9L4 0.5H5L5.7 9Z' fill='%23444'/><rect x='4.3' y='1' width='0.4' height='1.2' fill='white'/><rect x='4.3' y='3.4' width='0.4' height='1.2' fill='white'/><rect x='4.3' y='5.8' width='0.4' height='1.2' fill='white'/></svg>",
+    "iframeUrl": "/games/slowroads/",
+    "screenMode": "split",
+    "controllerLayout": "racing",
+    "keys": [
+      {
+        "left": "KeyA",
+        "right": "KeyD",
+        "up": "KeyW",
+        "down": "KeyS",
+        "a": "Space"
+      },
+      {
+        "left": "KeyA",
+        "right": "KeyD",
+        "up": "KeyW",
+        "down": "KeyS",
+        "a": "Space"
+      },
+      {
+        "left": "KeyA",
+        "right": "KeyD",
+        "up": "KeyW",
+        "down": "KeyS",
+        "a": "Space"
+      },
+      {
+        "left": "KeyA",
+        "right": "KeyD",
+        "up": "KeyW",
+        "down": "KeyS",
+        "a": "Space"
+      }
+    ]
+  },
+  {
+    "id": "demo",
+    "title": "Key test",
+    "iconUrl": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9'><rect x='1' y='1' width='4' height='4' fill='tomato'/><rect x='4' y='4' width='4' height='4' fill='gold'/></svg>",
+    "iframeUrl": "/demo",
+    "screenMode": "single",
+    "controllerLayout": "test",
+    "keys": [
+      {
+        "up": "KeyW",
+        "left": "KeyA",
+        "right": "KeyD",
+        "down": "KeyS",
+        "a": "Space",
+        "b": "KeyE"
+      },
+      {
+        "up": "ArrowUp",
+        "left": "ArrowLeft",
+        "right": "ArrowRight",
+        "down": "ArrowDown",
+        "a": "Enter",
+        "b": "ShiftRight"
+      },
+      {
+        "up": "KeyI",
+        "left": "KeyJ",
+        "right": "KeyL",
+        "down": "KeyK",
+        "a": "KeyO",
+        "b": "KeyU"
+      },
+      {
+        "up": "KeyT",
+        "left": "KeyF",
+        "right": "KeyH",
+        "down": "KeyG",
+        "a": "KeyY",
+        "b": "KeyR"
+      }
+    ]
+  }
+]
