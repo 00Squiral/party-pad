@@ -1,0 +1,96 @@
+<!doctype html>
+<meta charset="utf-8">
+<link rel="stylesheet" href="/style.css">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Party Pad controller</title>
+<style>
+*{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;min-height:0;overflow:hidden;overscroll-behavior:none}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+input{user-select:text;-webkit-user-select:text;width:100%;background:var(--panel)}
+#join{display:grid;gap:12px;max-width:360px;margin:auto;padding:56px 24px;text-align:center;overflow-y:auto}
+#join p{margin-bottom:12px}
+#room{font-size:28px;font-weight:700;text-align:center;text-transform:uppercase;letter-spacing:.2em}
+#room::placeholder{font-size:17px;font-weight:400;letter-spacing:0;text-transform:none}
+#error{color:#ff3b30;min-height:1.5em}
+#pubrow{display:flex;gap:10px;justify-content:center;align-items:center}
+#pubrow input{width:22px;height:22px;min-height:0}
+#parties{display:grid;gap:8px}
+#play{height:100%;display:flex;flex-direction:column;gap:12px;padding:12px 16px}
+#status{align-self:center;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;background:var(--panel);border-radius:99px;padding:7px 8px 7px 16px;box-shadow:var(--shadow)}
+#status::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--p,var(--muted))}
+#statustxt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:54vw}
+#gear{all:unset;cursor:pointer;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font-size:16px;line-height:1}
+#gear:active{background:var(--fill)}
+#panel{display:grid;gap:12px;justify-items:center;align-self:center;width:min(360px,88vw);background:var(--panel);box-shadow:var(--shadow);border-radius:18px;padding:14px 18px;font-size:13px;text-align:center}
+#partyinfo{color:var(--muted)}
+#panel #share{font-size:13px;padding:8px 16px;min-height:0}
+#sizer{display:flex;align-items:center;gap:10px;color:var(--muted);width:100%;justify-content:center}
+#sizer input{width:150px}
+#menu{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+#menu button{border-radius:99px;font-size:15px;padding:8px 18px}
+#queue{align-self:center;background:var(--accent);color:#fff;border-radius:99px;padding:8px 16px;font-size:14px;font-weight:600;text-align:center}
+#track{height:130px;flex:none;border-radius:20px;background:var(--panel);box-shadow:var(--shadow);display:grid;place-items:center;font-size:13px;color:var(--muted);touch-action:none}
+#pad{flex-wrap:wrap;align-content:center;flex:1;min-height:0;display:flex;align-items:center;justify-content:space-around;gap:8px;touch-action:none}
+.k{width:calc(74px*var(--s,1));height:calc(74px*var(--s,1));padding:0;font-size:22px;border-radius:20px;touch-action:none;background:var(--panel);box-shadow:0 2px 8px #0000001f;transition:transform .08s}
+.k.on{background:var(--accent);color:#fff;transform:scale(.92)}
+.k:disabled{filter:blur(3px);opacity:.35}
+.k.jump{width:calc(clamp(120px,34vw,160px)*var(--s,1));height:calc(clamp(120px,34vw,160px)*var(--s,1));font-weight:800}
+.round{border-radius:50%;width:calc(88px*var(--s,1));height:calc(88px*var(--s,1));font-size:19px}
+#stick{width:calc(clamp(140px,42vw,190px)*var(--s,1));max-width:100%;aspect-ratio:1;flex:none;border-radius:50%;background:var(--fill);position:relative;touch-action:none}
+#nub{position:absolute;left:29%;top:29%;width:42%;height:42%;border-radius:50%;background:#fff;box-shadow:0 4px 14px #0005,0 0 0 1px #0000001a;pointer-events:none}
+.cross{--c:calc(clamp(52px,15vw,68px)*var(--s,1));display:grid;grid-template:repeat(3,var(--c))/repeat(3,var(--c))}
+.cross .k{width:var(--c);height:var(--c);border-radius:16px}
+.col{display:grid;gap:14px;justify-items:center}
+.row{display:flex;gap:12px}
+@media (orientation:landscape) and (max-height:500px){#track{height:60px}#join{padding-top:12px;gap:8px}#join h1,#join p{display:none}#stick{width:38vh;min-width:120px}.cross{--c:15vh}#panel{padding:10px 16px}}
+#pad:has(.drive){align-items:flex-end;flex-wrap:nowrap;justify-content:space-between}
+.steer{gap:2vmin}
+.steer .k{width:calc(min(21vmin,100px)*var(--s,1));height:calc(min(25vmin,120px)*var(--s,1));font-size:30px}
+.drive{display:grid;grid-template-columns:auto auto;gap:2vmin;align-items:end;justify-items:center}
+.drive .k{width:calc(min(19vmin,92px)*var(--s,1));height:calc(min(19vmin,92px)*var(--s,1));font-size:17px}
+.drive .fire{grid-area:1/2;background:#ff3b30;color:#fff}
+.drive .brake{grid-area:2/1}
+.drive .gas{grid-area:2/2;width:calc(min(27vmin,130px)*var(--s,1));height:calc(min(27vmin,130px)*var(--s,1));font-size:22px;font-weight:800}
+.drive .k.on{background:var(--accent);color:#fff}
+#result{position:fixed;inset:12px;display:grid;align-content:center;justify-items:center;gap:8px;font-size:48px;font-weight:900;color:#fff;pointer-events:none;z-index:5;border-radius:32px}
+#result{backdrop-filter:blur(10px) saturate(170%);-webkit-backdrop-filter:blur(10px) saturate(170%);border:1px solid #ffffff80;box-shadow:inset 0 1px 0 #ffffffb0,inset 0 0 50px #ffffff30,0 12px 40px #0006;text-shadow:0 2px 10px #0008;overflow:hidden;animation:glassIn .45s cubic-bezier(.2,1.4,.4,1)}
+#result::after{content:"";position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(90deg,#fff0,#ffffff55,#fff0);animation:shine 2s ease-in-out infinite}
+#result small{font-size:16px;font-weight:600}
+#result.won{background:linear-gradient(150deg,#30e88a80,#0a8f4a66)}
+#result.lost{background:linear-gradient(150deg,#ff5a6a80,#a80f2466)}
+@keyframes glassIn{from{opacity:0;transform:scale(.85)}}
+@keyframes shine{0%{transform:translateX(-120%) skewX(-20deg)}60%,100%{transform:translateX(220%) skewX(-20deg)}}
+#scanner{position:fixed;inset:0;z-index:6;background:var(--bg);display:grid;gap:16px;align-content:center;justify-items:center;padding:24px;text-align:center}
+#scanner video{width:100%;max-width:360px;aspect-ratio:1;object-fit:cover;border-radius:20px;box-shadow:var(--shadow)}
+</style>
+<div id="join">
+  <h1>Party Pad</h1>
+  <p>Enter the code on the big screen.</p>
+  <input id="room" aria-label="Room code" placeholder="Room code" maxlength="6" autocapitalize="characters" autocomplete="off">
+  <input id="name" aria-label="Nickname" placeholder="Nickname" maxlength="14">
+  <button id="go" class="primary">Join game</button>
+  <button id="scan">Scan QR code</button>
+  <input id="photo" type="file" accept="image/*" capture="environment" hidden>
+  <div id="error" role="alert"></div>
+  <button id="browse">Show public parties</button><div id="parties"></div>
+  <input id="pname" maxlength="24" placeholder="New party name">
+  <label id="pubrow"><input id="public" type="checkbox"> Public party</label>
+  <button id="create">Create party</button>
+</div>
+<div id="play" hidden>
+  <div id="status"><span id="statustxt"></span><button id="gear" aria-label="Party settings">&#9881;</button></div>
+  <div id="panel" hidden>
+    <div id="partyinfo"></div>
+    <button id="share">Copy invite link</button>
+    <label id="sizer">Button size<input id="size" type="range" min="0.7" max="1.4" step="0.05" value="1"></label>
+  </div>
+  <div id="menu"></div>
+  <div id="queue" role="status" hidden></div>
+  <div id="track" hidden>Drag to move, tap to click</div>
+  <div id="pad"></div>
+</div>
+<div id="scanner" hidden><video playsinline muted></video><p>Point at the code on the big screen.</p><button id="stop">Cancel</button></div>
+<div id="result" role="status" hidden></div>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/controller.js"></script>
